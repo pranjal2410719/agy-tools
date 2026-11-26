@@ -1,25 +1,66 @@
-# Master Setup Prompt for agy-auto Wrapper
+# Master Prompts for agy-auto Suite
 
-## Purpose
-This prompt enables an AI agent to automatically set up the `agy-auto` wrapper on any new device with zero manual intervention.
+Two ready-to-run prompts for AI agents (or manual setup):
+1. [Master Update Prompt (for existing/outdated devices)](#1-master-update-prompt-existingoutdated-device)
+2. [Master Fresh Setup Prompt (for new devices)](#2-master-fresh-setup-prompt-new-device)
 
 ---
 
-## Master Setup Prompt
+## 1. Master Update Prompt (Existing/Outdated Device)
 
+Copy-paste this prompt to an AI agent on any device with an existing `agy-auto` install to bring it up to date with all bundled utilities (`dev-boost`, un-prefixed `/boost` & `/auto-approve`, `auto-approve` CLI, `devx`, and `portal`):
+
+```text
+You are updating the agy-auto wrapper toolkit (agy-tools) on this device to include the latest bundled suite: agy-auto, dev-boost plugin (Ponytail, GSD-Core, Graphify AST MCP), clean top-level /boost & /auto-approve commands, auto-approve CLI launcher, devx/agy-ext companion CLI, and the portal guide.
+
+## REPOSITORY
+https://github.com/pranjal2410719/agy-tools
+
+## UPDATE STEPS
+
+### 1. Locate the Existing Repo
+Find where agy-tools is cloned on this machine:
+- Check dirname "$(realpath "$(which agy-auto 2>/dev/null)")"
+- Check ~/agy-tools or ~/agyTools_cli
+- If not found, clone: git clone https://github.com/pranjal2410719/agy-tools.git ~/agy-tools
+
+### 2. Pull Latest master
+Inside the repo directory:
+- If there are uncommitted changes, stash them: git stash push -m "pre-update"
+- Pull latest changes:
+  git fetch origin master
+  git checkout master
+  git pull --ff-only origin master
+
+### 3. Run the Suite Installer
+```bash
+chmod +x install.sh agy-auto bin/auto-approve devx/bin/devx
+./install.sh
 ```
-You are setting up the agy-auto wrapper for the Antigravity CLI (agy) on a new device.
+This automatically:
+- Links agy-auto, auto-approve, devx, and agy-ext into ~/.local/bin
+- Installs/updates dev-boost plugin into ~/.gemini/config/plugins/dev-boost
+- Links clean top-level /boost and /auto-approve into ~/.gemini/skills
+- Configures Graphify venv and mcp_config.json with current $HOME
+
+### 4. Ensure PATH & Verification
+1. Ensure ~/.local/bin is in PATH.
+2. Run `devx doctor` (all 5 checks must [PASS]).
+3. Verify top-level skills exist:
+   ls -la ~/.gemini/skills/boost ~/.gemini/skills/auto-approve
+4. Verify CLI auto-approve:
+   auto-approve --help | head -n 5
+```
+
+---
+
+## 2. Master Fresh Setup Prompt (New Device)
+
+```text
+You are setting up the agy-auto wrapper and developer productivity suite on a new device.
 
 ## REPOSITORY
 Clone from: https://github.com/pranjal2410719/agy-tools
-
-## REQUIRED OUTCOME
-After setup, the user should be able to run:
-```bash
-cd /any/project
-agy-auto "your prompt"
-```
-And have it work with all safety features (project root validation, sandboxing, directory confinement).
 
 ## SETUP STEPS
 
@@ -27,44 +68,23 @@ And have it work with all safety features (project root validation, sandboxing, 
 ```bash
 git clone https://github.com/pranjal2410719/agy-tools.git ~/agy-tools
 cd ~/agy-tools
-chmod +x agy-auto
+chmod +x install.sh agy-auto bin/auto-approve devx/bin/devx
 ```
 
-### 2. Install the `agy` Binary
-The wrapper needs the `agy` binary. Choose ONE method:
-
-**Method A: Install to PATH (recommended)**
+### 2. Install agy Binary (if not already installed)
 ```bash
-# Download latest agy release
-# Check: https://github.com/antigravity-ai/agy/releases
-# Or install via package manager if available
-
-# Example for Linux:
-curl -fsSL https://github.com/antigravity-ai/agy/releases/latest/download/agy-linux-amd64 -o /tmp/agy
-sudo mv /tmp/agy /usr/local/bin/agy
-chmod +x /usr/local/bin/agy
-
-# Verify
+# Check if agy is already available
+if ! command -v agy >/dev/null 2>&1; then
+  curl -fsSL https://github.com/antigravity-ai/agy/releases/latest/download/agy-linux-amd64 -o /tmp/agy
+  sudo mv /tmp/agy /usr/local/bin/agy
+  chmod +x /usr/local/bin/agy
+fi
 agy --version
 ```
 
-**Method B: Set AGY_BIN environment variable**
-```bash
-# If agy is installed elsewhere
-echo 'export AGY_BIN=/path/to/your/agy' >> ~/.bashrc
-source ~/.bashrc
-```
-
-**Method C: Place agy next to wrapper (project-local)**
-```bash
-# For each project, copy agy binary to project root
-cp /path/to/agy /your/project/agy
-```
-
-### 3. Run the Bundled Suite Installer
+### 3. Run Installer
 ```bash
 cd ~/agy-tools
-chmod +x install.sh agy-auto
 ./install.sh
 # Ensure ~/.local/bin is in PATH
 grep -q '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
@@ -73,83 +93,19 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ### 4. Verify Installation
 ```bash
-# Check all bundled tools (agy, agy-auto, dev-boost, graphify, devx)
+# Verify system diagnostics
 devx doctor
 
 # Test from a project directory
 mkdir -p ~/test-project
 cd ~/test-project
 agy-auto --help
-
-# Should show agy usage without errors
-# Should NOT show "could not find agy binary" or "refusing broad project root"
+auto-approve --help
 ```
 
-### 5. Test Safety Features
+### 5. Verify Safety Features
 ```bash
-# Test project root validation (should fail)
-cd /tmp
-agy-auto --help 2>&1 | grep -q "refusing broad project root" && echo "✓ Root validation works"
-
-# Test with explicit project root
-AGY_PROJECT_ROOT=~/test-project agy-auto --help 2>&1 | head -1
+# Should fail with "refusing broad project root"
+cd /tmp && agy-auto --help 2>&1 | grep -q "refusing broad project root" && echo "✓ Safety guard works"
 ```
-
-## ENVIRONMENT VARIABLES (Document for User)
-Add to shell config if needed:
-```bash
-# ~/.bashrc or ~/.zshrc
-export AGY_BIN=/usr/local/bin/agy          # Only if agy not in PATH
-export AGY_ALLOW_DANGEROUS_SKIP=0          # Default: blocked
-# export AGY_PROJECT_ROOT=/path/to/project  # Optional: override auto-detection
-```
-
-## TROUBLESHOOTING CHECKLIST
-If `agy-auto` fails:
-- [ ] `agy` binary exists and is executable (`which agy` or `$AGY_BIN`)
-- [ ] Running from within a project directory (not `/`, `/home`, `$HOME`)
-- [ ] Current directory is inside `AGY_PROJECT_ROOT` (or PWD)
-- [ ] Wrapper has execute permission (`chmod +x agy-auto`)
-
-## SUCCESS CRITERIA
-✅ `agy-auto --help` shows agy usage
-✅ `cd /tmp && agy-auto --help` fails with "refusing broad project root"
-✅ `AGY_PROJECT_ROOT=~/project agy-auto --help` works
-✅ User can run `agy-auto "prompt"` from any project directory
-
-## NOTES FOR AI AGENT
-- Do NOT hardcode paths like `/home/dev/.local/bin/agy`
-- Use the detection logic in the wrapper (AGY_BIN → PATH → relative)
-- The wrapper is at `~/agy-tools/agy-auto` after clone
-- The INSTALL.md in the repo has full documentation
-- Repository: https://github.com/pranjal2410719/agy-tools
-```
-
----
-
-## Quick One-Liner for AI Agents
-
-```
-Clone https://github.com/pranjal2410719/agy-tools, install agy binary to PATH (or set AGY_BIN), make agy-auto executable and optionally link to PATH, verify with `agy-auto --help` from a project directory.
-```
-
----
-
-## Minimal Setup (Copy-Paste Ready)
-
-```bash
-# 1. Clone
-git clone https://github.com/pranjal2410719/agy-tools.git ~/agy-tools
-
-# 2. Install agy (adjust URL for your OS/arch)
-curl -fsSL https://github.com/antigravity-ai/agy/releases/latest/download/agy-linux-amd64 -o /tmp/agy
-sudo mv /tmp/agy /usr/local/bin/agy
-chmod +x /usr/local/bin/agy
-
-# 3. Link wrapper
-sudo ln -sf ~/agy-tools/agy-auto /usr/local/bin/agy-auto
-
-# 4. Test
-mkdir -p ~/my-project && cd ~/my-project
-agy-auto --help
 ```
