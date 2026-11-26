@@ -63,22 +63,45 @@ case "$PWD_REAL/" in
     ;;
 esac
 
+AUTO_APPROVE=0
+if [[ "${AGY_AUTO_APPROVE:-0}" == "1" ]]; then
+  AUTO_APPROVE=1
+fi
+
+forward_args=()
 for arg in "$@"; do
   case "$arg" in
+    --auto-approve|auto-approve)
+      AUTO_APPROVE=1
+      ;;
     --dangerously-skip-permissions)
-      if [[ "${AGY_ALLOW_DANGEROUS_SKIP:-}" != "1" ]]; then
+      if [[ "${AGY_ALLOW_DANGEROUS_SKIP:-}" != "1" && "$AUTO_APPROVE" != "1" ]]; then
         printf 'agy-auto: refusing --dangerously-skip-permissions\n' >&2
-        printf 'agy-auto: set AGY_ALLOW_DANGEROUS_SKIP=1 only for fully trusted throwaway workspaces\n' >&2
+        printf 'agy-auto: set AGY_ALLOW_DANGEROUS_SKIP=1 or pass --auto-approve for trusted workspaces\n' >&2
         exit 2
       fi
+      forward_args+=("$arg")
+      ;;
+    *)
+      forward_args+=("$arg")
       ;;
   esac
 done
 
 args=(--sandbox --add-dir "$PROJECT_ROOT")
 
-if [[ "${AGY_ALLOW_DANGEROUS_SKIP:-}" == "1" ]]; then
-  args+=(--dangerously-skip-permissions)
+if [[ "$AUTO_APPROVE" == "1" || "${AGY_ALLOW_DANGEROUS_SKIP:-}" == "1" ]]; then
+  # Ensure --dangerously-skip-permissions is passed once
+  has_skip=0
+  for farg in "${forward_args[@]}"; do
+    if [[ "$farg" == "--dangerously-skip-permissions" ]]; then
+      has_skip=1
+      break
+    fi
+  done
+  if [[ "$has_skip" -eq 0 ]]; then
+    args+=(--dangerously-skip-permissions)
+  fi
 fi
 
-exec "$AGY_BIN" "${args[@]}" "$@"
+exec "$AGY_BIN" "${args[@]}" "${forward_args[@]}"

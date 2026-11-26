@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# auto-approve: Launch agy-auto in full auto-approve mode
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "$(realpath "$0")")" && pwd)"
+AGY_AUTO_BIN="$(which agy-auto 2>/dev/null || echo "$SCRIPT_DIR/../agy-auto")"
+exec "$AGY_AUTO_BIN" --auto-approve "$@"

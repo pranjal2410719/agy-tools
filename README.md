@@ -87,16 +87,23 @@ agy-auto: current directory is outside project root
   project root: /home/user/project
 ```
 
-### Permission Guard
-Blocks `--dangerously-skip-permissions` unless explicitly allowed:
+### Permission Guard & Auto-Approve
+Blocks `--dangerously-skip-permissions` by default unless explicitly permitted:
 ```bash
 # Blocked by default
 agy-auto --dangerously-skip-permissions "prompt"
-# agy-auto: refusing --dangerously-skip-permissions
 
-# Allowed with env var
-AGY_ALLOW_DANGEROUS_SKIP=1 agy-auto --dangerously-skip-permissions "prompt"
+# Auto-approve mode: approves all tool permissions without prompting
+agy-auto --auto-approve "prompt"
+# OR using the standalone binary
+auto-approve "prompt"
+# OR via devx
+devx run --auto-approve "prompt"
+# OR with env var
+AGY_ALLOW_DANGEROUS_SKIP=1 agy-auto "prompt"
 ```
+
+Inside an active conversation, run `/auto-approve` to instruct the agent to run autonomously without pausing for tool approval confirmations.
 
 ### Flexible Binary Detection
 The wrapper finds `agy` in priority order:

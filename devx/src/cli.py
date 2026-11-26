@@ -80,12 +80,17 @@ def main():
 
     # 4. run / auto
     p_run = subparsers.add_parser("run", help="Launch agy-auto with project AST context and Ponytail rules")
+    p_run.add_argument("--auto-approve", action="store_true", help="Auto-approve all tool permission requests without prompting")
     p_run.add_argument("prompt", nargs="*", help="Optional initial prompt to execute")
 
-    # 5. doctor
+    # 5. auto-approve
+    p_auto = subparsers.add_parser("auto-approve", help="Launch agy-auto with all permissions auto-approved")
+    p_auto.add_argument("prompt", nargs="*", help="Optional initial prompt to execute")
+
+    # 6. doctor
     subparsers.add_parser("doctor", help="Check system health, plugin status, and workspace readiness")
 
-    # 6. version
+    # 7. version
     subparsers.add_parser("version", help="Print devx version information")
 
     if len(sys.argv) == 1:
@@ -123,14 +128,17 @@ def main():
             print_gsd_status(str(cwd))
         elif args.action == "phases":
             list_phases(str(cwd))
-    elif args.command == "run":
+    elif args.command in ["run", "auto-approve"]:
+        extra_flags = []
+        if args.command == "auto-approve" or getattr(args, "auto_approve", False):
+            extra_flags.append("--auto-approve")
         prompt_args = args.prompt
         if prompt_args:
             # If user passed a prompt string, pass it to agy-auto --prompt
             full_prompt = " ".join(prompt_args)
-            run_agy_auto_session(["-p", full_prompt], cwd)
+            run_agy_auto_session(extra_flags + ["-p", full_prompt], cwd)
         else:
-            run_agy_auto_session([], cwd)
+            run_agy_auto_session(extra_flags, cwd)
     elif args.command == "doctor":
         run_doctor()
     elif args.command == "version":

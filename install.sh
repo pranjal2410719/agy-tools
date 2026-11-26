@@ -19,12 +19,13 @@ VENV_DIR="${PLUGIN_DIR}/venv"
 
 mkdir -p "$BIN_DIR" "$PLUGIN_DIR"
 
-# 1. Link CLI binaries (agy-auto, devx, agy-ext)
-chmod +x "$SCRIPT_DIR/agy-auto" "$SCRIPT_DIR/devx/bin/devx"
+# 1. Link CLI binaries (agy-auto, devx, agy-ext, auto-approve)
+chmod +x "$SCRIPT_DIR/agy-auto" "$SCRIPT_DIR/devx/bin/devx" "$SCRIPT_DIR/bin/auto-approve"
 ln -sf "$SCRIPT_DIR/agy-auto" "$BIN_DIR/agy-auto"
+ln -sf "$SCRIPT_DIR/bin/auto-approve" "$BIN_DIR/auto-approve"
 ln -sf "$SCRIPT_DIR/devx/bin/devx" "$BIN_DIR/devx"
 ln -sf "$SCRIPT_DIR/devx/bin/devx" "$BIN_DIR/agy-ext"
-log "✔ Linked agy-auto, devx, and agy-ext into $BIN_DIR"
+log "✔ Linked agy-auto, auto-approve, devx, and agy-ext into $BIN_DIR"
 
 # 2. Install/sync dev-boost plugin (Ponytail + GSD-Core + Graphify + /boost)
 # Copy everything except venv so existing virtualenv is preserved
