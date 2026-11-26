@@ -105,6 +105,8 @@ AGY_ALLOW_DANGEROUS_SKIP=1 agy-auto "prompt"
 
 Inside an active conversation, run `/auto-approve` to instruct the agent to run autonomously without pausing for tool approval confirmations.
 
+> **How Worker Auto-Approve Works:** When auto-approve mode is active, `agy-auto` injects both `--dangerously-skip-permissions` (pre-approving tool execution and MCP commands) and `--mode accept-edits` (pre-approving all file `Create`, `Edit`, and `Patch` operations). This guarantees that background worker subagents (such as `DeepCoderWorkerL0`) never get blocked waiting for interactive `ctrl+k approve` confirmations.
+
 ### Flexible Binary Detection
 The wrapper finds `agy` in priority order:
 1. `AGY_BIN` environment variable

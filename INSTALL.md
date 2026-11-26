@@ -100,11 +100,11 @@ After installation with `./install.sh`, the following tools are available in you
 | Command / Tool | Type | Purpose |
 |----------------|------|---------|
 | `agy-auto` | CLI wrapper | Safe execution of `agy` with sandboxing and root guards |
-| `auto-approve` | CLI shortcut | Launches `agy-auto` with all tool permissions auto-approved |
+| `auto-approve` | CLI shortcut | Launches `agy-auto` with all tool permissions auto-approved (injects `--dangerously-skip-permissions` + `--mode accept-edits`) |
 | `devx` (`agy-ext`) | Companion CLI | Diagnostics (`devx doctor`), GSD loops, and AST graph management |
 | `/boost` | Slash command | Maps dependencies via Graphify AST + GSD plan + Ponytail minimal diff |
 | `/auto-approve` | Slash command | Sets active session into autonomous execution without prompts |
-| `portal/index.html` | Web Guide | Interactive documentation and command simulator |
+| `portal/index.html` | Web Guide | Interactive documentation, command simulator, and skills catalog |
 
 ## Troubleshooting
 

@@ -495,6 +495,14 @@ const TERMINAL_OUTPUTS = {
     "2. Engaging GSD spec discipline: generating .planning/phases/01-auth/01-02-PLAN.md.",
     "3. Enforcing Ponytail Decision Ladder: YAGNI ➔ stdlib-first ➔ minimal diff.",
     "✔ Boost pipeline ready. Proceed with: /gsd plan 1"
+  ],
+  "/auto-approve": [
+    "❯ /auto-approve",
+    "⚡ [AUTO-APPROVE MODE ACTIVE]",
+    "✔ Tool execution permissions pre-approved (--dangerously-skip-permissions).",
+    "✔ File operations set to accept-edits (--mode accept-edits).",
+    "✔ Subagent workers (e.g. DeepCoderWorkerL0) authorized for autonomous file Create/Edit.",
+    "🚀 Running continuous zero-prompt execution loop..."
   ]
 };
 
@@ -549,6 +557,7 @@ function initTerminalSimulator() {
 // ============================================================================
 const SKILLS_CATALOG = [
   { name: "/boost", desc: "Activates deep reasoning and multi-perspective architectural rigor with GSD spec planning." },
+  { name: "/auto-approve", desc: "Autonomous execution: pre-approves tools and auto-accepts worker file Create/Edit without prompts." },
   { name: "/gsd", desc: "Master spec-driven workflow dispatcher (progress, plan, execute, verify, ship)." },
   { name: "/gsd-progress", desc: "Unified situational progress check and next-action auto-routing." },
   { name: "/gsd-plan-phase", desc: "Creates detailed phase plan (PLAN.md) with strict verification loop." },
