@@ -11,7 +11,7 @@
 
 ### Option 1: Clone and Use Directly
 ```bash
-git clone https://github.com/yourusername/agy-tools.git
+git clone https://github.com/pranjal2410719/agy-tools.git
 cd agy-tools
 chmod +x agy-auto
 ```
@@ -92,6 +92,19 @@ AGY_PROJECT_ROOT=/path/to/project agy-auto "prompt"
 - **Directory confinement**: Ensures current directory is within project root
 - **Sandbox mode**: Adds `--sandbox --add-dir "$PROJECT_ROOT"` automatically
 - **Permission guard**: Blocks `--dangerously-skip-permissions` unless explicitly allowed
+
+## Full-Suite Tooling Reference
+
+After installation with `./install.sh`, the following tools are available in your environment:
+
+| Command / Tool | Type | Purpose |
+|----------------|------|---------|
+| `agy-auto` | CLI wrapper | Safe execution of `agy` with sandboxing and root guards |
+| `auto-approve` | CLI shortcut | Launches `agy-auto` with all tool permissions auto-approved |
+| `devx` (`agy-ext`) | Companion CLI | Diagnostics (`devx doctor`), GSD loops, and AST graph management |
+| `/boost` | Slash command | Maps dependencies via Graphify AST + GSD plan + Ponytail minimal diff |
+| `/auto-approve` | Slash command | Sets active session into autonomous execution without prompts |
+| `portal/index.html` | Web Guide | Interactive documentation and command simulator |
 
 ## Troubleshooting
 
