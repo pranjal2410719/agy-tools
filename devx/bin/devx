@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import os
+import sys
+
+# Resolve tools directory to allow modular package imports
+script_real = os.path.realpath(__file__)
+tools_dir = os.path.abspath(os.path.join(os.path.dirname(script_real), "..", ".."))
+
+if tools_dir not in sys.path:
+    sys.path.insert(0, tools_dir)
+
+from devx.src.cli import main
+
+if __name__ == "__main__":
+    main()

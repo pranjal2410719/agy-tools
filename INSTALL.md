@@ -16,15 +16,15 @@ cd agy-tools
 chmod +x agy-auto
 ```
 
-### Option 2: Install to PATH
+### Option 2: Automated Full-Suite Install (Recommended)
+Installs `agy-auto`, `devx` (`agy-ext`), `dev-boost` plugin (Ponytail + GSD-Core + Graphify + `/boost`), and the Graphify Python virtualenv:
 ```bash
-# Copy to a directory in your PATH
-sudo cp agy-auto /usr/local/bin/agy-auto
-# OR for user-only
-mkdir -p ~/.local/bin
-cp agy-auto ~/.local/bin/agy-auto
-chmod +x ~/.local/bin/agy-auto
+chmod +x install.sh
+./install.sh
 ```
+Ensure `~/.local/bin` is in your `PATH`, then verify with `devx doctor`.
+
+> **Auto-bootstrap:** If you only symlink `agy-auto` into `PATH`, running `agy-auto` automatically runs `install.sh --quiet` on first launch if `dev-boost`, `/boost`, or `devx` are missing (`AGY_NO_BOOTSTRAP=1` disables this).
 
 ## How agy-auto Finds the agy Binary
 

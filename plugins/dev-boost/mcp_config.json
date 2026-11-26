@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "graphify": {
+      "command": "/home/dev/.gemini/config/plugins/dev-boost/venv/bin/python",
+      "args": ["-m", "graphify.serve", "--transport", "stdio"]
+    }
+  }
+}

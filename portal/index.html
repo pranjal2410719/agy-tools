@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ AGY-AUTO-BOOST // Global Developer Extension Suite</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ======================================================================
+       TOP NAVIGATION BAR
+       ====================================================================== -->
+  <nav class="top-nav">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <div class="brand-text">AGY-AUTO-BOOST</div>
+      <span class="brand-tag">v1.0.0 ACTIVE</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="#layer-a" class="nav-link">Layer A (Plugin)</a>
+      <a href="#ponytail" class="nav-link">Ponytail Ladder</a>
+      <a href="#graphify" class="nav-link">Graphify AST</a>
+      <a href="#gsd" class="nav-link">GSD Phased Loop</a>
+      <a href="#playground" class="nav-link">Interactive Terminal</a>
+      <a href="#layer-b" class="nav-link">Layer B (CLI Tool)</a>
+      <a href="#playbook" class="nav-link" style="color: var(--accent-cyan); font-weight: 700;">🌟 Scenarios Playbook</a>
+      <a href="#boost" class="nav-link" style="color: var(--accent-purple); font-weight: 700;">⚡ /boost Guide</a>
+    </div>
+
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span>Antigravity Global Active</span>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       MAIN CONTENT CONTAINER
+       ====================================================================== -->
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+      <div class="hero-badge">
+        <span>⚡ NATIVE EXTENSION SUITE FOR AGY & AGY-AUTO</span>
+      </div>
+      <h1>Developer Productivity <span>Supercharger</span></h1>
+      <p class="hero-subtitle">
+        An AI developer harness uniting <strong>Ponytail's</strong> minimal-diff decision ladder, 
+        <strong>Graphify's</strong> local AST knowledge graph MCP server, and <strong>GSD-Core's</strong> 
+        phased delivery loops into a zero-token-waste powerhouse.
+      </p>
+
+      <div class="metrics-bar">
+        <div class="metric-card">
+          <div class="metric-val">80 Skills</div>
+          <div class="metric-lbl">Slash Commands & Workflows</div>
+        </div>
+        <div class="metric-card purple">
+          <div class="metric-val">1 Global Rule</div>
+          <div class="metric-lbl">Ponytail Lazy Senior Dev Ladder</div>
+        </div>
+        <div class="metric-card green">
+          <div class="metric-val">1 MCP Server</div>
+          <div class="metric-lbl">AST Code Graph Stdio Engine</div>
+        </div>
+        <div class="metric-card orange">
+          <div class="metric-val">0 Context Rot</div>
+          <div class="metric-lbl">Durable .planning/ Specs</div>
+        </div>
+        <div class="metric-card" style="border-left: 4px solid var(--accent-cyan);">
+          <div class="metric-val" style="color: var(--accent-cyan);">devx CLI</div>
+          <div class="metric-lbl">Layer B Terminal Orchestrator</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SECTION 1: LAYER A ARCHITECTURE & MANIFEST
+         ====================================================================== -->
+    <section id="layer-a" class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          Layer A: Global Plugin Architecture (~/.gemini/config/plugins/dev-boost)
+        </div>
+        <span class="brand-tag">✔ Validation Passed</span>
+      </div>
+      <p class="section-desc">
+        Installed directly in Antigravity's global customization root. Every session started with 
+        <code>agy</code> or <code>agy-auto</code> automatically loads this bundle with zero manual mounting.
+      </p>
+
+      <div class="tree-container">
+        <!-- Interactive Sidebar Tree -->
+        <div class="tree-sidebar">
+          <div style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.75rem;">CLICK FILE TO INSPECT LIVE CONFIG:</div>
+          <div class="tree-item active" data-file="plugin.json">
+            📄 plugin.json
+          </div>
+          <div class="tree-item" data-file="mcp_config.json">
+            🔌 mcp_config.json
+          </div>
+          <div class="tree-item" data-file="rules/AGENTS.md">
+            ⚖️ rules/AGENTS.md
+          </div>
+          <div class="tree-item tree-indent" data-file="skills/ponytail/SKILL.md">
+            ✂️ skills/ponytail/SKILL.md
+          </div>
+          <div class="tree-item tree-indent" data-file="skills/graphify/SKILL.md">
+            🕸️ skills/graphify/SKILL.md
+          </div>
+          <div class="tree-item tree-indent" data-file="skills/gsd/SKILL.md">
+            📐 skills/gsd/SKILL.md
+          </div>
+        </div>
+
+        <!-- Live Preview Box -->
+        <div class="tree-preview">
+          <div class="tree-preview-header">
+            <span id="treeFileName">plugin.json</span>
+            <span style="color: var(--accent-green);">Auto-Loaded in agy-auto</span>
+          </div>
+          <pre id="treeFileContent" class="tree-preview-body">{
+  "name": "dev-boost",
+  "version": "1.0.0",
+  "description": "Developer productivity supercharger: Ponytail lazy-dev rules, Graphify AST MCP knowledge graph, and GSD-core phased delivery for agy and agy-auto.",
+  "author": "dev",
+  "logo": "assets/logo.svg"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: PONYTAIL DECISION LADDER (INTERACTIVE DEMO)
+         ====================================================================== -->
+    <section id="ponytail" class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          Ponytail: The "Lazy Senior Dev" Decision Ladder
+        </div>
+        <span class="brand-tag">Rules & Governance</span>
+      </div>
+      <p class="section-desc">
+        "The best code is the code never written." The agent walks this 6-step decision ladder before touching code, 
+        stopping at the very first rung that completely works. Click any rung to view the code demonstration:
+      </p>
+
+      <!-- 6-Rung Interactive Ladder -->
+      <div class="ladder-container">
+        <div class="ladder-step active" data-step="1">
+          <span class="ladder-num">01</span>
+          <span class="ladder-title">Does it need to exist?</span>
+          <span class="ladder-desc">Skip speculative options, factories, wrappers, and unasked flexibility.</span>
+          <span class="ladder-action">YAGNI First</span>
+        </div>
+        <div class="ladder-step" data-step="2">
+          <span class="ladder-num">02</span>
+          <span class="ladder-title">Already in this codebase?</span>
+          <span class="ladder-desc">Reuse existing patterns, services, and helpers instead of writing duplicates.</span>
+          <span class="ladder-action">Reuse House Code</span>
+        </div>
+        <div class="ladder-step" data-step="3">
+          <span class="ladder-num">03</span>
+          <span class="ladder-title">Standard library or platform?</span>
+          <span class="ladder-desc">Native language stdlib beats adding an npm or pip package.</span>
+          <span class="ladder-action">Stdlib / Native</span>
+        </div>
+        <div class="ladder-step" data-step="4">
+          <span class="ladder-num">04</span>
+          <span class="ladder-title">An installed dependency?</span>
+          <span class="ladder-desc">Never add an external dependency for a few lines of logic.</span>
+          <span class="ladder-action">Zero Supply-Chain Risk</span>
+        </div>
+        <div class="ladder-step" data-step="5">
+          <span class="ladder-num">05</span>
+          <span class="ladder-title">Can it be one line?</span>
+          <span class="ladder-desc">A self-evident one-liner that a busy reader grasps at a glance.</span>
+          <span class="ladder-action">One Line</span>
+        </div>
+        <div class="ladder-step" data-step="6">
+          <span class="ladder-num">06</span>
+          <span class="ladder-title">Minimum Viable Code</span>
+          <span class="ladder-desc">Shortest working diff. Edge-case verified with trust boundaries intact.</span>
+          <span class="ladder-action">Smallest Working Diff</span>
+        </div>
+      </div>
+
+      <!-- Before vs After Diff Comparison -->
+      <div class="diff-box">
+        <div class="diff-col diff-bad">
+          <div class="diff-header">
+            <span>❌ STANDARD AI OUTPUT (BLOAT & SPECULATIVE WRAPPERS)</span>
+            <span>+64 Lines</span>
+          </div>
+          <pre id="diffBadCode" class="diff-body">// OVER-ENGINEERED (64 lines of boilerplate)
+export interface IAuthStrategyFactory {
+  createStrategy(type: AuthProviderType): IAuthStrategy;
+}
+export class AbstractConfigurableAuthenticationProviderProxy {
+  private strategyRegistry = new Map<string, any>();
+  public register(name: string, handler: any) { ... }
+  public executeWithTelemetryFallback(...) { ... }
+  // 50 more lines of speculative abstractions...
+}</pre>
+        </div>
+
+        <div class="diff-col diff-good">
+          <div class="diff-header">
+            <span>✅ PONYTAIL SENIOR DEV SOLUTION</span>
+            <span id="diffSavingsBadge" style="color: var(--accent-green);">-82% Lines Deleted</span>
+          </div>
+          <pre id="diffGoodCode" class="diff-body">// PONYTAIL (Lazy Senior Dev: 4 lines)
+// shortcut: basic token auth for local dev, upgrade when OAuth required
+export function requireAuth(req, res, next) {
+  if (req.headers.authorization !== process.env.API_SECRET) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  next();
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: GRAPHIFY AST KNOWLEDGE GRAPH (INTERACTIVE CANVAS)
+         ====================================================================== -->
+    <section id="graphify" class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          Graphify: AST Codebase Intelligence & MCP Stdio Server
+        </div>
+        <span class="brand-tag">Local AST Graph</span>
+      </div>
+      <p class="section-desc">
+        Parses source code deterministically with Tree-Sitter into a queryable knowledge graph. 
+        Exposes 6 direct MCP tools to <code>agy-auto</code> over stdio JSON-RPC 2.0. Click nodes to inspect:
+      </p>
+
+      <div class="graph-viz-wrapper">
+        <div class="graph-canvas-container">
+          <canvas id="astCanvas"></canvas>
+          <div style="position: absolute; bottom: 12px; left: 16px; font-size: 0.72rem; color: var(--text-dim); font-family: var(--font-mono);">
+            ● Interactive AST Canvas: Click nodes to inspect JSON-RPC MCP payload
+          </div>
+        </div>
+
+        <div class="graph-sidebar">
+          <div class="graph-node-details">
+            <div id="nodeTitle" class="graph-node-title">Node: AuthService</div>
+            <div id="nodeMeta" class="graph-node-meta">Type: god_node · Connections: 4</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+              Simulated MCP Tool Response:
+            </div>
+            <pre id="nodeMcpJson" class="mcp-json-box">Loading payload...</pre>
+          </div>
+
+          <div class="card" style="margin: 0; padding: 1rem;">
+            <div style="font-weight: 700; font-size: 0.82rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+              🛠️ Exposed MCP Tools
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan); display: flex; flex-direction: column; gap: 4px;">
+              <span>• query_graph(query, bfs/dfs)</span>
+              <span>• explain_node(node)</span>
+              <span>• find_path(source, target)</span>
+              <span>• god_nodes()</span>
+              <span>• get_community(community_id)</span>
+              <span>• get_pr_impact(pr_number)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: GSD 5-PHASE STEPPER
+         ====================================================================== -->
+    <section id="gsd" class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          GSD-Core: Spec-Driven 5-Phase Workflow
+        </div>
+        <span class="brand-tag">Durable Context Loop</span>
+      </div>
+      <p class="section-desc">
+        Prevents AI context rot by organizing work into explicit, resumable phases under <code>.planning/</code>. 
+        Click each phase to inspect what is executed and produced:
+      </p>
+
+      <!-- 5-Step Stepper -->
+      <div class="stepper">
+        <div class="step-node active" data-phase="1">
+          <div class="step-circle">01</div>
+          <div class="step-label">Discuss</div>
+        </div>
+        <div class="step-node" data-phase="2">
+          <div class="step-circle">02</div>
+          <div class="step-label">Plan</div>
+        </div>
+        <div class="step-node" data-phase="3">
+          <div class="step-circle">03</div>
+          <div class="step-label">Execute</div>
+        </div>
+        <div class="step-node" data-phase="4">
+          <div class="step-circle">04</div>
+          <div class="step-label">Verify</div>
+        </div>
+        <div class="step-node" data-phase="5">
+          <div class="step-circle">05</div>
+          <div class="step-label">Ship</div>
+        </div>
+      </div>
+
+      <!-- Phase Card Content -->
+      <div class="step-content-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <h3 id="gsdPhaseTitle" style="color: var(--text-bright); font-size: 1.2rem;">01. Discuss Phase</h3>
+          <code id="gsdPhaseCmd" style="background: var(--bg-tertiary); color: var(--accent-cyan); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem;">/gsd discuss "user authentication architecture"</code>
+        </div>
+        <p id="gsdPhaseDesc" style="color: var(--text-dim); font-size: 0.92rem; margin-bottom: 1.25rem;">
+          Clarifies requirements, defines boundary scope, captures architectural decisions, and surfaces risks before writing code.
+        </p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div style="background: #14151f; padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-dim);">
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">Durable Artifacts Generated (.planning/):</div>
+            <pre id="gsdPhaseArtifacts" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-green);">.planning/phases/01-auth/DISCUSS.md
+.planning/STATE.md (updated)</pre>
+          </div>
+          <div style="background: #14151f; padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-dim);">
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.4rem;">Quality Guarantee:</div>
+            <div style="font-size: 0.85rem; color: #a9b1d6; line-height: 1.5;">
+              Zero hallucinated scope; unasked-for features are rejected upfront before any code is generated.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Skills Directory -->
+      <div style="margin-top: 2.5rem;">
+        <div class="section-header" style="margin-bottom: 1rem;">
+          <div class="section-title" style="font-size: 1.15rem;">
+            📚 Integrated Skills Directory (80 Skills Installed)
+          </div>
+        </div>
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="skillsSearchInput" placeholder="Filter skills (/gsd-plan, query_graph, ponytail, audit, review)...">
+        </div>
+        <div id="skillsGridContainer" class="skills-grid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: INTERACTIVE TERMINAL SIMULATOR
+         ====================================================================== -->
+    <section id="playground" class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          Interactive Terminal Simulator
+        </div>
+        <span class="brand-tag">Live Demonstration</span>
+      </div>
+      <p class="section-desc">
+        Click any quick-command chip or type into the simulated prompt to watch real terminal flows execute:
+      </p>
+
+      <div class="terminal-window">
+        <div class="terminal-titlebar">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">dev@devata: ~/project (agy-auto session)</div>
+          <div style="font-size: 0.72rem; color: var(--accent-green);">● dev-boost loaded</div>
+        </div>
+
+        <div class="terminal-chips">
+          <span class="chip-label">Try Commands:</span>
+          <button class="cmd-chip" data-cmd="/boost &quot;Implement user auth token refresh flow&quot;">/boost "Token Refresh"</button>
+          <button class="cmd-chip" data-cmd="/ponytail ultra">/ponytail ultra</button>
+          <button class="cmd-chip" data-cmd="graphify query &quot;AuthService&quot;">graphify query "AuthService"</button>
+          <button class="cmd-chip" data-cmd="/gsd progress --next">/gsd progress --next</button>
+          <button class="cmd-chip" data-cmd="graphify god_nodes">graphify god_nodes</button>
+          <button class="cmd-chip" data-cmd="devx run &quot;Build user auth&quot;">devx run "Build user auth"</button>
+        </div>
+
+        <div id="simTerminalBody" class="terminal-body">
+          <div style="color: var(--text-muted);">Antigravity CLI (agy-auto) environment ready.</div>
+          <div style="color: var(--text-muted);">Loaded global plugin: dev-boost (80 skills, 1 rule, 1 MCP server).</div>
+          <div style="color: var(--accent-cyan); margin-top: 6px;">Type a command below or click a chip above to start.</div>
+        </div>
+
+        <div class="terminal-prompt-line">
+          <span class="prompt-symbol">❯</span>
+          <input type="text" id="simTerminalInput" class="terminal-input" placeholder="Type a slash command or shell command (/ponytail, graphify, /gsd)..." autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: NEXT STEP — LAYER B (THE COMPANION CLI TOOL)
+         ====================================================================== -->
+    <section id="layer-b" class="section">
+      <div class="layer-b-preview">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div class="brand-tag" style="background: rgba(187, 154, 247, 0.15); color: var(--accent-purple); border-color: rgba(187, 154, 247, 0.4); margin-bottom: 0.5rem;">
+              NEXT STEP IN ARCHITECTURE
+            </div>
+            <h2 style="font-size: 1.85rem; color: var(--text-bright); margin-bottom: 0.5rem;">
+              Layer B: The Companion CLI Orchestrator (<code>devx</code>)
+            </h2>
+            <p style="color: var(--text-dim); max-width: 760px; font-size: 0.95rem;">
+              While <strong>Layer A</strong> embeds the rules, skills, and MCP engine directly into <code>agy-auto</code>, 
+              <strong>Layer B</strong> provides the external terminal command line that prepares projects, maintains the AST index, 
+              tracks phases, and wraps <code>agy-auto</code> with zero friction.
+            </p>
+          </div>
+          <span class="brand-tag" style="background: rgba(158, 206, 106, 0.15); color: var(--accent-green); border-color: rgba(158, 206, 106, 0.4);">✔ Active in PATH (~/.local/bin/devx & agy-ext)</span>
+        </div>
+
+        <div class="layer-b-grid">
+          <div class="layer-b-card">
+            <div class="layer-b-cmd">devx init</div>
+            <div class="layer-b-desc">
+              Initializes any git repository with GSD phase scaffolding (<code>.planning/</code>), builds initial Graphify AST graph, and configures workspace.
+            </div>
+          </div>
+
+          <div class="layer-b-card">
+            <div class="layer-b-cmd">devx graph [update]</div>
+            <div class="layer-b-desc">
+              Re-indexes code changes in milliseconds via Tree-Sitter, updates <code>graph.json</code>, and refreshes the MCP server context without restarting sessions.
+            </div>
+          </div>
+
+          <div class="layer-b-card">
+            <div class="layer-b-cmd">devx gsd [phase]</div>
+            <div class="layer-b-desc">
+              Command-line inspection and phase switching (<code>discuss</code>, <code>plan</code>, <code>execute</code>, <code>verify</code>, <code>ship</code>) straight from your shell prompt.
+            </div>
+          </div>
+
+          <div class="layer-b-card">
+            <div class="layer-b-cmd">devx run [prompt]</div>
+            <div class="layer-b-desc">
+              Launches <code>agy-auto</code> with sandboxed directory boundaries, injecting current AST knowledge graph context and Ponytail rules automatically.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; background: #14151f; border: 1px solid var(--border-dim); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div style="font-size: 0.82rem; font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.5rem;">
+            🔗 How Layer B Bridges Your Workflow:
+          </div>
+          <pre style="font-family: var(--font-mono); font-size: 0.8rem; color: #a9b1d6; line-height: 1.5; white-space: pre-wrap;">Terminal Shell ➔ [devx init / devx run]
+    ├─ 1. Runs Tree-Sitter AST scan (graphify update)
+    ├─ 2. Validates .planning/ state (GSD Core)
+    └─ 3. Spawns /home/dev/agyTools_cli/agy-auto --sandbox --add-dir &lt;project&gt;
+            └─ Automatically inherits Layer A global plugin (~/.gemini/config/plugins/dev-boost)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7: REAL-WORLD SCENARIOS PLAYBOOK (HOW TO USE FULL POTENTIAL)
+         ====================================================================== -->
+    <section id="playbook" class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          Full Potential Playbook: 4 Real-World Developer Scenarios
+        </div>
+        <span class="brand-tag" style="background: rgba(187, 154, 247, 0.15); color: var(--accent-purple); border-color: rgba(187, 154, 247, 0.4);">Interactive Workflows</span>
+      </div>
+      <p class="section-desc">
+        Select a real-world scenario below to explore how the combined stack (<code>devx</code> + <code>dev-boost</code> + <code>agy-auto</code> + <code>god</code>) eliminates AI bloat, prevents regressions, and ships test-verified software:
+      </p>
+
+      <!-- Scenario Selector Tabs -->
+      <div class="scenario-nav">
+        <button class="scenario-tab active" data-scenario="greenfield">
+          <span>🚀 1. Greenfield MVP (0 to Ship)</span>
+        </button>
+        <button class="scenario-tab" data-scenario="legacy">
+          <span>🐞 2. Surgical Legacy Bug Fix</span>
+        </button>
+        <button class="scenario-tab" data-scenario="audit">
+          <span>🧹 3. Anti-Bloat Codebase Audit</span>
+        </button>
+        <button class="scenario-tab" data-scenario="brainstorm">
+          <span>⚡ 4. Free Brainstorming with GOD</span>
+        </button>
+      </div>
+
+      <!-- Active Scenario Card -->
+      <div class="scenario-body-card">
+        <div class="scenario-header-flex">
+          <div>
+            <h3 id="scenarioTitle" class="scenario-title">Scenario Title Loading...</h3>
+            <div id="scenarioMeta" class="scenario-meta">Scenario meta loading...</div>
+          </div>
+          <button class="copy-btn" onclick="document.getElementById('playground').scrollIntoView({behavior:'smooth'})" style="padding: 6px 14px; font-size: 0.82rem;">
+            ▶ Test in Terminal Simulator
+          </button>
+        </div>
+
+        <!-- Step-by-Step Interactive Timeline -->
+        <div id="scenarioTimeline" class="scenario-timeline">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Outcome Summary Banner -->
+        <div class="scenario-outcome-banner">
+          <div>
+            <div style="font-size: 0.75rem; color: var(--accent-green); text-transform: uppercase; font-weight: 700; margin-bottom: 2px;">
+              Measured End Result:
+            </div>
+            <div id="scenarioOutcomeText" class="outcome-text">
+              Loading outcome...
+            </div>
+          </div>
+          <div id="scenarioMetricsContainer" class="outcome-metrics">
+            <!-- Metric pills populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 8: AGY BOOST MODE PEAK EFFICIENCY & RIGOR GUIDE
+         ====================================================================== -->
+    <section id="boost" class="section">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          AGY Boost Mode: Peak Efficiency & Architectural Rigor
+        </div>
+        <span class="brand-tag" style="background: rgba(187, 154, 247, 0.15); color: var(--accent-purple); border-color: rgba(187, 154, 247, 0.4);">Deep Reasoning Discipline</span>
+      </div>
+      <p class="section-desc">
+        To use <strong>AGY Boost Mode</strong> (and the underlying <code>dev-boost</code> engine) at peak efficiency, 
+        maximize its deep reasoning and architectural rigor while preventing context bloat and over-engineering.
+      </p>
+
+      <!-- 1. When to Use Table -->
+      <div class="card" style="padding: 1.5rem; margin-bottom: 2rem;">
+        <h3 style="color: var(--text-bright); font-size: 1.15rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+          <span>⚡ 1. When to Use /boost vs. Standard / Fast Mode</span>
+        </h3>
+        <p style="color: var(--text-dim); font-size: 0.88rem; margin-bottom: 1.25rem;">
+          Match the task complexity to the right tool mode to save tokens and eliminate unnecessary latency:
+        </p>
+
+        <div class="boost-table-wrapper">
+          <table class="boost-table">
+            <thead>
+              <tr>
+                <th style="width: 32%;">Task Type</th>
+                <th style="width: 34%;">Recommended Approach</th>
+                <th style="width: 34%;">Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Simple bug fix, typo, or one-liner</strong></td>
+                <td><span class="approach-badge">Standard prompt or /gsd-fast</span></td>
+                <td>Avoids heavy planning overhead and unnecessary token consumption.</td>
+              </tr>
+              <tr>
+                <td><strong>New multi-file feature or refactoring</strong></td>
+                <td><span class="approach-badge boost">/boost or /gsd plan</span></td>
+                <td>Employs deep decomposition, dependency checks, and phased execution.</td>
+              </tr>
+              <tr>
+                <td><strong>Hard-to-trace bug across modules</strong></td>
+                <td><span class="approach-badge boost">/boost + Graphify AST</span></td>
+                <td>Maps full blast radius and callers before touching any code.</td>
+              </tr>
+              <tr>
+                <td><strong>Full milestone or subsystem design</strong></td>
+                <td><span class="approach-badge boost">/boost + GSD Lifecycle</span></td>
+                <td>Keeps state durable in <code>.planning/</code> across sessions without context degradation.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Five Strategies for Maximum Efficiency -->
+      <h3 style="color: var(--text-bright); font-size: 1.25rem; margin-bottom: 0.5rem;">
+        ⚡ 2. Five Strategies for Maximum Efficiency
+      </h3>
+      <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 1rem;">
+        Five architectural principles to harness deep reasoning without token rot:
+      </p>
+
+      <div class="strategy-grid">
+        <!-- Strategy 1 -->
+        <div class="strategy-card">
+          <div class="strategy-header">
+            <span class="strategy-num-badge">1</span>
+            <div class="strategy-title">Map Before You Code</div>
+          </div>
+          <div class="strategy-desc">
+            Instead of letting the model read dozens of files blindly, use the persistent AST graph to analyze relationships first:
+            <ul style="margin: 8px 0 0 18px; color: var(--text-main); font-size: 0.82rem; line-height: 1.5;">
+              <li>Use <code>god_nodes</code> or <code>query_graph</code> from the Graphify MCP server to locate core architectural hubs.</li>
+              <li>Check dependencies with <code>get_neighbors</code> and calculate blast radius before modifying shared utilities.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Strategy 2 -->
+        <div class="strategy-card">
+          <div class="strategy-header">
+            <span class="strategy-num-badge">2</span>
+            <div class="strategy-title">Spec-Driven Execution (GSD)</div>
+          </div>
+          <div class="strategy-desc">
+            Avoid dumping an entire project into a single prompt. Run work through the GSD pipeline:
+            <ol style="margin: 8px 0 0 18px; color: var(--text-main); font-size: 0.82rem; line-height: 1.5;">
+              <li><strong>Discuss:</strong> <code>/gsd discuss &lt;feature&gt;</code> — Clarify boundaries and edge cases before generating plans.</li>
+              <li><strong>Plan:</strong> <code>/gsd plan &lt;phase&gt;</code> — Break the phase into discrete tasks with clear acceptance criteria in <code>.planning/</code>.</li>
+              <li><strong>Execute:</strong> <code>/gsd execute &lt;phase&gt;</code> — Run parallel execution waves.</li>
+              <li><strong>Verify:</strong> <code>/gsd verify</code> — Validate implementation against your UAT criteria before proceeding.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Strategy 3 -->
+        <div class="strategy-card">
+          <div class="strategy-header">
+            <span class="strategy-num-badge">3</span>
+            <div class="strategy-title">Enforce "Ponytail" Ladder</div>
+          </div>
+          <div class="strategy-desc">
+            Boost mode can tempt models into over-architecting. Keep diffs minimal by leveraging Ponytail rules in <code>AGENTS.md</code>:
+            <ul style="margin: 8px 0 0 18px; color: var(--text-main); font-size: 0.82rem; line-height: 1.5;">
+              <li><strong>Decision Ladder:</strong> Does it need to exist? ➔ Already in codebase? ➔ Stdlib/Native? ➔ Shortest clean diff wins.</li>
+              <li><strong>Strictness Modes:</strong>
+                <code>/ponytail lite</code> (minimal alternative), 
+                <code>/ponytail full</code> (default: smallest change + test), 
+                <code>/ponytail ultra</code> (actively pushes back on bloat).
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Strategy 4 -->
+        <div class="strategy-card">
+          <div class="strategy-header">
+            <span class="strategy-num-badge">4</span>
+            <div class="strategy-title">Control Token Overhead</div>
+          </div>
+          <div class="strategy-desc">
+            Keep prompt context light across multi-hour tasks:
+            <ul style="margin: 8px 0 0 18px; color: var(--text-main); font-size: 0.82rem; line-height: 1.5;">
+              <li><strong>MCP Tool Profiles:</strong> If running via CLI with dev-mcp, set <code>DEV_MCP_PROFILE=code</code> (or <code>planning</code>, <code>audit</code>) to disable unused tool schemas and save up to 75% prompt token overhead.</li>
+              <li><strong>Context Management:</strong> Run <code>/compact</code> between major phases to prune ephemeral exploration logs while retaining <code>.planning/</code> state files.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Strategy 5 -->
+        <div class="strategy-card" style="grid-column: span 2;">
+          <div class="strategy-header">
+            <span class="strategy-num-badge">5</span>
+            <div class="strategy-title">Automated Quality Gates Before Merging</div>
+          </div>
+          <div class="strategy-desc" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div>
+              <strong style="color: var(--accent-cyan);">• Code Review Gate:</strong>
+              <div style="margin-top: 4px; font-size: 0.82rem; color: var(--text-main);">
+                Run <code>/ponytail-review</code> on modified files to verify logic correctness, load safety, and eliminate unused code lines before staging.
+              </div>
+            </div>
+            <div>
+              <strong style="color: var(--accent-green);">• Clean Shipment Gate:</strong>
+              <div style="margin-top: 4px; font-size: 0.82rem; color: var(--text-main);">
+                Run <code>/gsd ship</code> or <code>/gsd-pr-branch</code> to produce a clean PR branch decoupled from internal planning metadata.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Recommended Workflow Cheat Sheet -->
+      <div class="card" style="padding: 1.5rem; margin-top: 2rem;">
+        <h3 style="color: var(--text-bright); font-size: 1.15rem; margin-bottom: 0.5rem;">
+          📋 Recommended Workflow Cheat Sheet
+        </h3>
+        <p style="color: var(--text-dim); font-size: 0.88rem;">
+          Run this exact sequence for non-trivial features:
+        </p>
+        <pre class="cheat-sheet-box"># For complex features:
+/boost "Implement user auth token refresh flow"
+/gsd discuss "Token refresh edge cases & storage"
+/gsd plan 1
+/gsd execute 1
+/ponytail-review
+/gsd verify
+/gsd ship</pre>
+      </div>
+
+      <!-- 4. Skipped & Risk Boundary Notice -->
+      <div class="risk-alert">
+        <div style="font-weight: 700; margin-bottom: 4px;">⚠️ Lazy Senior Dev Boundary Notice:</div>
+        <div><strong>Skipped:</strong> Detailed benchmarking of individual MCP latency profiles and project-specific token telemetry.</div>
+        <div><strong>Risk:</strong> Running <code>/boost</code> on trivial tasks increases turn latency and token cost without added benefit.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

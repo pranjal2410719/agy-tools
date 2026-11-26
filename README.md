@@ -1,6 +1,6 @@
 # agy-tools
 
-> Safety wrapper and tooling for the [Antigravity CLI (agy)](https://github.com/antigravity-ai/agy)
+> Safety wrapper and bundled productivity suite (`dev-boost`, `/boost`, `devx`, and portal) for the [Antigravity CLI (agy)](https://github.com/antigravity-ai/agy)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Shell: Bash](https://img.shields.io/badge/shell-bash-green.svg)]()
@@ -31,19 +31,26 @@ curl -fsSL https://github.com/antigravity-ai/agy/releases/latest/download/agy-li
 sudo mv /tmp/agy /usr/local/bin/agy
 chmod +x /usr/local/bin/agy
 
-# 3. Link wrapper to PATH
-sudo ln -sf ~/agy-tools/agy-auto /usr/local/bin/agy-auto
+# 3. Install wrapper + all bundled utility tools (dev-boost, /boost, devx, graphify)
+cd ~/agy-tools && ./install.sh
 
-# 4. Use from any project
+# 4. Verify environment and use from any project
+devx doctor
 cd /your/project
 agy-auto "your prompt"
 ```
 
+> Note: Even if someone only symlinks `agy-auto`, the wrapper auto-bootstraps `dev-boost`, `/boost`, and `devx` on first run (set `AGY_NO_BOOTSTRAP=1` to disable).
+
 ## Files in This Repository
 
-| File | Description |
-|------|-------------|
-| `agy-auto` | Main wrapper script (executable bash) |
+| File / Directory | Description |
+|------------------|-------------|
+| `agy-auto` | Main safety wrapper script (auto-bootstraps bundled tools on first run) |
+| `install.sh` | One-command installer for `agy-auto`, `devx`/`agy-ext`, `dev-boost`, and `graphify` venv |
+| `plugins/dev-boost/` | Global Antigravity plugin: Ponytail rules, GSD-Core, Graphify AST MCP, and `/boost` skill |
+| `devx/` | Companion CLI orchestrator (`devx` / `agy-ext`: `init`, `graph`, `gsd`, `doctor`, `run`) |
+| `portal/` | Interactive static web guide (`portal/index.html`) |
 | `INSTALL.md` | Detailed installation guide |
 | `MASTER_SETUP_PROMPT.md` | AI-agent-ready setup prompt |
 | `README.md` | This file |

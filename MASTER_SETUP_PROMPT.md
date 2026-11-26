@@ -61,21 +61,21 @@ source ~/.bashrc
 cp /path/to/agy /your/project/agy
 ```
 
-### 3. Install Wrapper to PATH (optional but recommended)
+### 3. Run the Bundled Suite Installer
 ```bash
-# System-wide
-sudo ln -sf ~/agy-tools/agy-auto /usr/local/bin/agy-auto
-
-# OR user-only
-mkdir -p ~/.local/bin
-ln -sf ~/agy-tools/agy-auto ~/.local/bin/agy-auto
+cd ~/agy-tools
+chmod +x install.sh agy-auto
+./install.sh
 # Ensure ~/.local/bin is in PATH
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
+grep -q '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
 ### 4. Verify Installation
 ```bash
+# Check all bundled tools (agy, agy-auto, dev-boost, graphify, devx)
+devx doctor
+
 # Test from a project directory
 mkdir -p ~/test-project
 cd ~/test-project

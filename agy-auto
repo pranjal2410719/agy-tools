@@ -15,6 +15,19 @@ if [[ ! -x "$AGY_BIN" ]]; then
   exit 127
 fi
 
+# Auto-bootstrap bundled utility tools (dev-boost plugin, /boost skill, devx) on first run
+if [[ "${AGY_NO_BOOTSTRAP:-0}" != "1" ]]; then
+  TOOLKIT_DIR="$(cd "$(dirname "$(realpath "$0")")" && pwd)"
+  PLUGIN_BASE="${HOME}/.gemini/config/plugins/dev-boost"
+  if [[ -x "$TOOLKIT_DIR/install.sh" ]] && {
+    [[ ! -f "$PLUGIN_BASE/plugin.json" ]] ||
+    [[ ! -f "$PLUGIN_BASE/skills/boost/SKILL.md" ]] ||
+    [[ ! -x "${HOME}/.local/bin/devx" ]];
+  }; then
+    "$TOOLKIT_DIR/install.sh" --quiet
+  fi
+fi
+
 PROJECT_ROOT="${AGY_PROJECT_ROOT:-${PWD}}"
 
 if ! PROJECT_ROOT="$(realpath -m "$PROJECT_ROOT")"; then
