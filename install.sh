@@ -67,6 +67,13 @@ cat > "$PLUGIN_DIR/mcp_config.json" <<EOF
 EOF
 log "✔ Configured Graphify MCP server in $PLUGIN_DIR/mcp_config.json"
 
+# 5. Expose clean top-level slash commands (/boost, /auto-approve) without plugin namespace prefix
+GLOBAL_SKILLS_DIR="${HOME}/.gemini/skills"
+mkdir -p "$GLOBAL_SKILLS_DIR"
+ln -sfn "$PLUGIN_DIR/skills/boost" "$GLOBAL_SKILLS_DIR/boost"
+ln -sfn "$PLUGIN_DIR/skills/auto-approve" "$GLOBAL_SKILLS_DIR/auto-approve"
+log "✔ Linked top-level slash commands (/boost, /auto-approve) into $GLOBAL_SKILLS_DIR"
+
 log ""
 log "Done! Ensure $BIN_DIR is in your PATH, then run:"
 log "  devx doctor"
