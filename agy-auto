@@ -91,16 +91,22 @@ done
 args=(--sandbox --add-dir "$PROJECT_ROOT")
 
 if [[ "$AUTO_APPROVE" == "1" || "${AGY_ALLOW_DANGEROUS_SKIP:-}" == "1" ]]; then
-  # Ensure --dangerously-skip-permissions is passed once
   has_skip=0
+  has_mode=0
   for farg in "${forward_args[@]}"; do
     if [[ "$farg" == "--dangerously-skip-permissions" ]]; then
       has_skip=1
-      break
+    fi
+    if [[ "$farg" == "--mode" || "$farg" =~ ^--mode= ]]; then
+      has_mode=1
     fi
   done
   if [[ "$has_skip" -eq 0 ]]; then
     args+=(--dangerously-skip-permissions)
+  fi
+  if [[ "$has_mode" -eq 0 ]]; then
+    # Auto-accept all file Create, Edit, and Patch operations (prevents worker blocking)
+    args+=(--mode accept-edits)
   fi
 fi
 
