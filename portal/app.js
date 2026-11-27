@@ -503,6 +503,12 @@ const TERMINAL_OUTPUTS = {
     "✔ File operations set to accept-edits (--mode accept-edits).",
     "✔ Subagent workers (e.g. DeepCoderWorkerL0) authorized for autonomous file Create/Edit.",
     "🚀 Running continuous zero-prompt execution loop..."
+  ],
+  "/copy-all": [
+    "❯ /copy-all",
+    "📋 Extracting conversation transcript from ~/.gemini/antigravity-cli/brain/...",
+    "✔ Resolved truncated fields from transcript_full.jsonl.",
+    "✔ Copied (all) — 4,812 chars, 118 lines via xclip."
   ]
 };
 
@@ -558,6 +564,10 @@ function initTerminalSimulator() {
 const SKILLS_CATALOG = [
   { name: "/boost", desc: "Activates deep reasoning and multi-perspective architectural rigor with GSD spec planning." },
   { name: "/auto-approve", desc: "Autonomous execution: pre-approves tools and auto-accepts worker file Create/Edit without prompts." },
+  { name: "/copy-all", desc: "Copies the entire chat conversation (user prompts + AI responses) to the system clipboard." },
+  { name: "/copy-ai", desc: "Copies only AI-generated responses from the current chat conversation to the clipboard." },
+  { name: "/copy-me", desc: "Copies only user instructions and prompts from the current chat conversation to the clipboard." },
+  { name: "/copy-code", desc: "Copies only fenced code blocks from AI responses in the current chat conversation." },
   { name: "/gsd", desc: "Master spec-driven workflow dispatcher (progress, plan, execute, verify, ship)." },
   { name: "/gsd-progress", desc: "Unified situational progress check and next-action auto-routing." },
   { name: "/gsd-plan-phase", desc: "Creates detailed phase plan (PLAN.md) with strict verification loop." },
