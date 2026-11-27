@@ -47,8 +47,10 @@ agy-auto "your prompt"
 | File / Directory | Description |
 |------------------|-------------|
 | `agy-auto` | Main safety wrapper script (auto-bootstraps bundled tools on first run) |
-| `install.sh` | One-command installer for `agy-auto`, `devx`/`agy-ext`, `dev-boost`, and `graphify` venv |
-| `plugins/dev-boost/` | Global Antigravity plugin: Ponytail rules, GSD-Core, Graphify AST MCP, and `/boost` skill |
+| `bin/auto-approve` | Standalone CLI shortcut for auto-approve mode |
+| `bin/agy-copy` | Clipboard helper to copy chat transcripts (`all`, `ai`, `me`, `code`) |
+| `install.sh` | One-command installer for `agy-auto`, `auto-approve`, `agy-copy`, `devx`/`agy-ext`, `dev-boost`, and `graphify` venv |
+| `plugins/dev-boost/` | Global Antigravity plugin: Ponytail rules, GSD-Core, Graphify AST MCP, `/boost`, `/auto-approve`, and `/copy-*` skills |
 | `devx/` | Companion CLI orchestrator (`devx` / `agy-ext`: `init`, `graph`, `gsd`, `doctor`, `run`) |
 | `portal/` | Interactive static web guide (`portal/index.html`) |
 | `INSTALL.md` | Detailed installation guide |
@@ -112,6 +114,19 @@ The wrapper finds `agy` in priority order:
 1. `AGY_BIN` environment variable
 2. `which agy` (PATH lookup)
 3. Relative to wrapper: `$(dirname "$0")/agy`
+
+### Conversation Copy Helpers (`agy-copy` & `/copy-*`)
+Extract and copy Antigravity conversation transcripts to the system clipboard (supports `wl-copy`, `xclip`, `xsel`, `pbcopy`, `clip.exe`) or print with `--stdout`:
+```bash
+agy-copy all                  # Copy entire chat (user prompts + AI responses)
+agy-copy ai                   # Copy only AI-generated responses
+agy-copy me                   # Copy only user instructions/prompts
+agy-copy code                 # Copy only fenced code blocks from AI responses
+agy-copy all --conv <id>      # Target a specific conversation ID (default: latest)
+agy-copy code --stdout        # Print to stdout instead of clipboard
+```
+
+Inside an active conversation, use the top-level slash commands `/copy-all`, `/copy-ai`, `/copy-me`, or `/copy-code`.
 
 ## Configuration
 
@@ -212,7 +227,7 @@ source ~/.bashrc
 ### Method 3: Project-local (No PATH required)
 ```bash
 # In each project
-curl -fsSL https://raw.githubusercontent.com/pranjal2410719/agy-tools/main/agy-auto -o agy-auto
+curl -fsSL https://raw.githubusercontent.com/pranjal2410719/agy-tools/master/agy-auto -o agy-auto
 chmod +x agy-auto
 # Place agy binary next to it or set AGY_BIN
 ./agy-auto "prompt"

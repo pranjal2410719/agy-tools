@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-11-27
+
+### Added
+- **Conversation Copy CLI (`bin/agy-copy`)**: Extracts Antigravity conversation transcripts from `~/.gemini/antigravity-cli/brain/` (resolving truncated fields from `transcript_full.jsonl`) and copies to clipboard (`wl-copy`, `xclip`, `xsel`, `pbcopy`, `clip.exe`) or prints via `--stdout`. Supports modes `all`, `ai`, `me`, and `code`, plus `--conv <id>`.
+- **Top-Level Copy Slash Commands**: Added `/copy-all`, `/copy-ai`, `/copy-me`, and `/copy-code` skills in `plugins/dev-boost/skills/` and linked into `~/.gemini/skills/` via `install.sh`.
+
+---
+
 ## [1.1.0] - 2026-11-26
 
 ### Added

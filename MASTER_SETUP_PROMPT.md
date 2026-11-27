@@ -5,7 +5,7 @@ Use this single master prompt with any AI agent (or run it manually) on any mach
 ---
 
 ```text
-You are setting up, updating, and rigorously verifying the full agy-tools suite (agy-auto, auto-approve, dev-boost plugin, devx companion CLI, Graphify AST MCP, /boost & /auto-approve skills, and developer portal) on this machine.
+You are setting up, updating, and rigorously verifying the full agy-tools suite (agy-auto, auto-approve, agy-copy, dev-boost plugin, devx companion CLI, Graphify AST MCP, /boost, /auto-approve, /copy-* skills, and developer portal) on this machine.
 
 ## REPOSITORY
 https://github.com/pranjal2410719/agy-tools
@@ -65,7 +65,7 @@ fi
 ### 4. Run the Full Suite Installer
 ```bash
 cd "$REPO_DIR"
-chmod +x install.sh agy-auto bin/auto-approve devx/bin/devx
+chmod +x install.sh agy-auto bin/auto-approve bin/agy-copy devx/bin/devx
 ./install.sh
 ```
 Ensure `~/.local/bin` is in PATH:
@@ -96,6 +96,10 @@ Confirm top-level skills are present in `~/.gemini/skills/` without namespace pr
 ```bash
 test -f "$HOME/.gemini/skills/boost/SKILL.md" && echo "✔ /boost skill verified"
 test -f "$HOME/.gemini/skills/auto-approve/SKILL.md" && echo "✔ /auto-approve skill verified"
+for s in copy-all copy-ai copy-me copy-code; do
+  test -f "$HOME/.gemini/skills/$s/SKILL.md" && echo "✔ /$s skill verified"
+done
+agy-copy --help >/dev/null && echo "✔ agy-copy CLI verified"
 ```
 
 ### Test 3: Auto-Approve Dual-Flag Injection
@@ -129,6 +133,6 @@ rm -rf "$HOME/test-agy-verification"
 Produce a clean report summarizing:
 - Commit SHA installed
 - `devx doctor` status
-- Skills registered (`/boost`, `/auto-approve`)
-- CLI shortcuts verified (`agy-auto`, `auto-approve`, `devx`, `graphify`)
+- Skills registered (`/boost`, `/auto-approve`, `/copy-all`, `/copy-ai`, `/copy-me`, `/copy-code`)
+- CLI shortcuts verified (`agy-auto`, `auto-approve`, `agy-copy`, `devx`, `graphify`)
 ```

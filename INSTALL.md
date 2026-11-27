@@ -17,7 +17,7 @@ chmod +x agy-auto
 ```
 
 ### Option 2: Automated Full-Suite Install (Recommended)
-Installs `agy-auto`, `devx` (`agy-ext`), `dev-boost` plugin (Ponytail + GSD-Core + Graphify + `/boost`), and the Graphify Python virtualenv:
+Installs `agy-auto`, `auto-approve`, `agy-copy`, `devx` (`agy-ext`), `dev-boost` plugin (Ponytail + GSD-Core + Graphify + `/boost`, `/auto-approve`, `/copy-*`), and the Graphify Python virtualenv:
 ```bash
 chmod +x install.sh
 ./install.sh
@@ -101,9 +101,11 @@ After installation with `./install.sh`, the following tools are available in you
 |----------------|------|---------|
 | `agy-auto` | CLI wrapper | Safe execution of `agy` with sandboxing and root guards |
 | `auto-approve` | CLI shortcut | Launches `agy-auto` with all tool permissions auto-approved (injects `--dangerously-skip-permissions` + `--mode accept-edits`) |
+| `agy-copy` | CLI helper | Extracts and copies chat transcripts (`all`, `ai`, `me`, `code`) to clipboard or `--stdout` |
 | `devx` (`agy-ext`) | Companion CLI | Diagnostics (`devx doctor`), GSD loops, and AST graph management |
 | `/boost` | Slash command | Maps dependencies via Graphify AST + GSD plan + Ponytail minimal diff |
 | `/auto-approve` | Slash command | Sets active session into autonomous execution without prompts |
+| `/copy-all`, `/copy-ai`, `/copy-me`, `/copy-code` | Slash commands | Copies full chat, AI responses, user prompts, or fenced code blocks to clipboard |
 | `portal/index.html` | Web Guide | Interactive documentation, command simulator, and skills catalog |
 
 ## Troubleshooting
