@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""
+agy-copy — Extract and copy conversation content from Antigravity transcripts.
+Modes:
+  all   Copy entire chat (user instructions + AI responses)
+  ai    Copy only AI-generated responses
+  me    Copy only user instructions
+  code  Copy only fenced code blocks from AI responses
+"""
+
+import argparse
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+
+def find_latest_transcript(conv_id: str | None = None) -> Path:
+    brain_dir = Path.home() / ".gemini" / "antigravity-cli" / "brain"
+    if conv_id:
+        p = brain_dir / conv_id / ".system_generated" / "logs" / "transcript.jsonl"
+        if not p.is_file():
+            raise FileNotFoundError(f"Transcript not found for conversation {conv_id}: {p}")
+        return p
+
+    candidates = glob.glob(str(brain_dir / "*" / ".system_generated" / "logs" / "transcript.jsonl"))
+    if not candidates:
+        raise FileNotFoundError(f"No conversation transcripts found under {brain_dir}")
+    # Pick most recently modified transcript
+    return Path(max(candidates, key=lambda p: os.path.getmtime(p)))
+
+
+def load_full_index(full_path: Path) -> dict[int, dict]:
+    if not full_path.is_file():
+        return {}
+    by_step = {}
+    with full_path.open("r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+                if "step_index" in rec:
+                    by_step[rec["step_index"]] = rec
+            except json.JSONDecodeError:
+                continue
+    return by_step
+
+
+def extract_messages(transcript_path: Path, mode: str) -> str:
+    full_path = transcript_path.with_name("transcript_full.jsonl")
+    full_index: dict[int, dict] | None = None
+
+    chunks: list[str] = []
+    with transcript_path.open("r", encoding="utf-8", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+
+            rec_type = rec.get("type")
+            if rec_type not in ("USER_INPUT", "PLANNER_RESPONSE"):
+                continue
+
+            if mode == "ai" and rec_type != "PLANNER_RESPONSE":
+                continue
+            if mode == "me" and rec_type != "USER_INPUT":
+                continue
+            if mode == "code" and rec_type != "PLANNER_RESPONSE":
+                continue
+
+            # Resolve truncated content from transcript_full.jsonl when needed
+            if rec.get("truncated_fields") and "content" in rec.get("truncated_fields", []):
+                if full_index is None:
+                    full_index = load_full_index(full_path)
+                rec = full_index.get(rec.get("step_index"), rec)
+
+            content = (rec.get("content") or "").strip()
+            if not content:
+                continue
+
+            if mode == "code":
+                blocks = re.findall(r"```[^\n]*\n(.*?)```", content, flags=re.DOTALL)
+                for b in blocks:
+                    b = b.strip()
+                    if b:
+                        chunks.append(b)
+            elif mode == "all":
+                label = "### User" if rec_type == "USER_INPUT" else "### Assistant"
+                chunks.append(f"{label}\n\n{content}")
+            else:
+                chunks.append(content)
+
+    return "\n\n---\n\n".join(chunks) if mode != "code" else "\n\n".join(chunks)
+
+
+def copy_to_clipboard(text: str) -> str:
+    clipboard_cmds = [
+        (["wl-copy"], "wl-copy"),
+        (["xclip", "-selection", "clipboard"], "xclip"),
+        (["xsel", "--clipboard", "--input"], "xsel"),
+        (["pbcopy"], "pbcopy"),
+        (["clip.exe"], "clip.exe"),
+    ]
+    for cmd, name in clipboard_cmds:
+        if shutil.which(cmd[0]):
+            subprocess.run(cmd, input=text.encode("utf-8"), check=True)
+            return name
+    raise RuntimeError("No clipboard utility found (tried wl-copy, xclip, xsel, pbcopy, clip.exe)")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Copy Antigravity chat content to clipboard")
+    parser.add_argument("mode", choices=["all", "ai", "me", "code"], help="What to copy")
+    parser.add_argument("--conv", default=None, help="Conversation ID (defaults to latest)")
+    parser.add_argument("--stdout", action="store_true", help="Print to stdout instead of clipboard")
+    args = parser.parse_args()
+
+    transcript = find_latest_transcript(args.conv)
+    text = extract_messages(transcript, args.mode)
+
+    if not text:
+        print(f"agy-copy: nothing matched mode '{args.mode}' in {transcript.parent.parent.parent.name}", file=sys.stderr)
+        return 1
+
+    if args.stdout:
+        print(text)
+    else:
+        tool = copy_to_clipboard(text)
+        lines = text.count("\n") + 1
+        print(f"✔ Copied ({args.mode}) — {len(text)} chars, {lines} lines via {tool}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

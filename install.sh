@@ -19,13 +19,14 @@ VENV_DIR="${PLUGIN_DIR}/venv"
 
 mkdir -p "$BIN_DIR" "$PLUGIN_DIR"
 
-# 1. Link CLI binaries (agy-auto, devx, agy-ext, auto-approve)
-chmod +x "$SCRIPT_DIR/agy-auto" "$SCRIPT_DIR/devx/bin/devx" "$SCRIPT_DIR/bin/auto-approve"
+# 1. Link CLI binaries (agy-auto, devx, agy-ext, auto-approve, agy-copy)
+chmod +x "$SCRIPT_DIR/agy-auto" "$SCRIPT_DIR/devx/bin/devx" "$SCRIPT_DIR/bin/auto-approve" "$SCRIPT_DIR/bin/agy-copy"
 ln -sf "$SCRIPT_DIR/agy-auto" "$BIN_DIR/agy-auto"
 ln -sf "$SCRIPT_DIR/bin/auto-approve" "$BIN_DIR/auto-approve"
+ln -sf "$SCRIPT_DIR/bin/agy-copy" "$BIN_DIR/agy-copy"
 ln -sf "$SCRIPT_DIR/devx/bin/devx" "$BIN_DIR/devx"
 ln -sf "$SCRIPT_DIR/devx/bin/devx" "$BIN_DIR/agy-ext"
-log "✔ Linked agy-auto, auto-approve, devx, and agy-ext into $BIN_DIR"
+log "✔ Linked agy-auto, auto-approve, agy-copy, devx, and agy-ext into $BIN_DIR"
 
 # 2. Install/sync dev-boost plugin (Ponytail + GSD-Core + Graphify + /boost)
 # Copy everything except venv so existing virtualenv is preserved
@@ -67,12 +68,13 @@ cat > "$PLUGIN_DIR/mcp_config.json" <<EOF
 EOF
 log "✔ Configured Graphify MCP server in $PLUGIN_DIR/mcp_config.json"
 
-# 5. Expose clean top-level slash commands (/boost, /auto-approve) without plugin namespace prefix
+# 5. Expose clean top-level slash commands without plugin namespace prefix
 GLOBAL_SKILLS_DIR="${HOME}/.gemini/skills"
 mkdir -p "$GLOBAL_SKILLS_DIR"
-ln -sfn "$PLUGIN_DIR/skills/boost" "$GLOBAL_SKILLS_DIR/boost"
-ln -sfn "$PLUGIN_DIR/skills/auto-approve" "$GLOBAL_SKILLS_DIR/auto-approve"
-log "✔ Linked top-level slash commands (/boost, /auto-approve) into $GLOBAL_SKILLS_DIR"
+for skill in boost auto-approve copy-all copy-ai copy-me copy-code; do
+  ln -sfn "$PLUGIN_DIR/skills/$skill" "$GLOBAL_SKILLS_DIR/$skill"
+done
+log "✔ Linked top-level slash commands (/boost, /auto-approve, /copy-all, /copy-ai, /copy-me, /copy-code) into $GLOBAL_SKILLS_DIR"
 
 log ""
 log "Done! Ensure $BIN_DIR is in your PATH, then run:"
